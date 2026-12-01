@@ -1,3 +1,5 @@
+Built by [Zuber Shaikh](https://www.zubershaikh.dev). Read the [full case study](https://www.zubershaikh.dev/projects/trackvision/) for the decisions and trade-offs.
+
 # TrackVision
 
 <div align="center">
@@ -11,9 +13,9 @@
 ![WebGPU](https://img.shields.io/badge/WebGPU-Enabled-42A5F5?style=flat-square)
 ![PWA](https://img.shields.io/badge/PWA-Ready-5A0FC8?style=flat-square)
 
-**Real-time, client-side multi-object tracking with ByteTrack temporal persistence — running entirely in your browser.**
+**Real-time, client-side multi-object tracking with ByteTrack temporal persistence ΓÇö running entirely in your browser.**
 
-[Live Demo](https://traackvision.netlify.app/) • [Documentation](https://github.com/zubershk/TrackVision#getting-started) • [Report Bug](https://github.com/zubershk/TrackVision/issues/new?labels=bug) • [Request Feature](https://github.com/zubershk/TrackVision/issues/new?labels=enhancement)
+[Live Demo](https://traackvision.netlify.app/) ΓÇó [Documentation](https://github.com/zubershk/TrackVision#getting-started) ΓÇó [Report Bug](https://github.com/zubershk/TrackVision/issues/new?labels=bug) ΓÇó [Request Feature](https://github.com/zubershk/TrackVision/issues/new?labels=enhancement)
 
 </div>
 
@@ -21,7 +23,7 @@
 
 ## Overview
 
-TrackVision is a production-ready, **fully client-side** multi-object tracking application that runs entirely in the browser. It combines state-of-the-art object detection (YOLOv8, YOLO-World) with a custom **ByteTrack** implementation for robust multi-object tracking — all without sending a single byte of video data to any server.
+TrackVision is a production-ready, **fully client-side** multi-object tracking application that runs entirely in the browser. It combines state-of-the-art object detection (YOLOv8, YOLO-World) with a custom **ByteTrack** implementation for robust multi-object tracking ΓÇö all without sending a single byte of video data to any server.
 
 ### Key Capabilities
 
@@ -112,20 +114,20 @@ flowchart TD
 ### Fast Mode (YOLOv8n)
 - **Model**: YOLOv8n (ONNX, 12.8 MB)
 - **Classes**: 80 COCO categories
-- **Input**: 640×640 RGB letterboxed
-- **Backend**: WebNN → WebGPU → WebGL → WASM fallback cascade
+- **Input**: 640├ù640 RGB letterboxed
+- **Backend**: WebNN ΓåÆ WebGPU ΓåÆ WebGL ΓåÆ WASM fallback cascade
 
 ### Open Mode (YOLO-World)
 - **Model**: YOLO-World (RepVL-PAN export) + CLIP ViT-B/32 text encoder
 - **Classes**: Dynamic (text-conditioned, user-supplied concepts)
-- **Input**: 640×640 letterboxed RGB + `text_features [1,C,512]` from in-browser CLIP encoding
+- **Input**: 640├ù640 letterboxed RGB + `text_features [1,C,512]` from in-browser CLIP encoding
 - **Outputs**: post-sigmoid `scores [1,N,C]` + XYXY `boxes [1,N,4]`
 - **Latency**: device-dependent; text embeddings are computed once per concept set, not per frame
 
 ### Detection Features
-- **Class-aware NMS** — Per-class suppression prevents cross-class suppression
-- **Letterbox preprocessing** — Aspect-preserving resize with padding
-- **ReID appearance matching** — Per-crop batch-1 OSNet inference fused into the tracker via EMA + cosine cost
+- **Class-aware NMS** ΓÇö Per-class suppression prevents cross-class suppression
+- **Letterbox preprocessing** ΓÇö Aspect-preserving resize with padding
+- **ReID appearance matching** ΓÇö Per-crop batch-1 OSNet inference fused into the tracker via EMA + cosine cost
 
 ---
 
@@ -133,18 +135,18 @@ flowchart TD
 
 ### Track State Machine
 ```
-NEW → TRACKED → LOST → REMOVED
-  ↳ Requires 3 high-conf (≥0.7) hits to confirm
-  ↳ 5-frame grace period before LOST
-  ↳ 30-frame max lost before REMOVED
+NEW ΓåÆ TRACKED ΓåÆ LOST ΓåÆ REMOVED
+  Γå│ Requires 3 high-conf (ΓëÑ0.7) hits to confirm
+  Γå│ 5-frame grace period before LOST
+  Γå│ 30-frame max lost before REMOVED
 ```
 
-### Kalman Filter (Full 6×6 Covariance)
-- **State**: [x, y, vx, vy, w, h] — position, velocity, dimensions
-- **Process noise**: Constant acceleration model (Q matrix with dt⁴/4, dt³/2 terms)
+### Kalman Filter (Full 6├ù6 Covariance)
+- **State**: [x, y, vx, vy, w, h] ΓÇö position, velocity, dimensions
+- **Process noise**: Constant acceleration model (Q matrix with dtΓü┤/4, dt┬│/2 terms)
 - **Measurement noise**: Diagonal R matrix (position + size)
-- **Full covariance** — Gaussian elimination inversion (6×6)
-- **Velocity clamping** — Prevents runaway predictions
+- **Full covariance** ΓÇö Gaussian elimination inversion (6├ù6)
+- **Velocity clamping** ΓÇö Prevents runaway predictions
 
 ### Data Association (Hungarian + Gating)
 | Cost Component | Weight | Description |
@@ -159,11 +161,11 @@ NEW → TRACKED → LOST → REMOVED
 ### Track Merging (Split Identity Recovery)
 - **Trigger**: IoU > 0.5 + same class + appearance similarity > 0.7
 - **Resolution**: Older track absorbs younger; younger marked REMOVED
-- **Embedding fusion**: EMA update (α=0.3) for robust appearance model
+- **Embedding fusion**: EMA update (╬▒=0.3) for robust appearance model
 
 ### Track Smoothing & Interpolation
-- **BBox EMA**: α=0.7 smoothing on bounding boxes
-- **Center EMA**: α=0.8 smoothing on center points
+- **BBox EMA**: ╬▒=0.7 smoothing on bounding boxes
+- **Center EMA**: ╬▒=0.8 smoothing on center points
 - **Occlusion interpolation**: Up to 5 frames of Kalman-predicted positions blended with smoothed bbox
 
 ---
@@ -172,20 +174,20 @@ NEW → TRACKED → LOST → REMOVED
 
 ### OSNet x1.0
 - **Architecture**: Omni-Scale Network (ICCV 2019)
-- **Input**: 256×128 crops → 512-dim L2-normalized embeddings
+- **Input**: 256├ù128 crops ΓåÆ 512-dim L2-normalized embeddings
 - **Training**: Market-1501 + DukeMTMC-reID
 - **ONNX**: convert from PyTorch weights ([kaiyangzhou/osnet](https://huggingface.co/kaiyangzhou/osnet)); full model ~9 MB
 
 ### Embedding Pipeline
-1. **Crop extraction** — Letterbox crop from OffscreenCanvas
-2. **Preprocessing** — Resize 256×128, ImageNet normalization (mean/std), RGB → CHW
-3. **Per-crop inference** — Sequential batch-1 forward passes (the Axelera OSNet export rejects stacked batches)
-4. **L2 normalization** — Unit hypersphere projection
-5. **EMA fusion** — α=0.3 update per track
+1. **Crop extraction** ΓÇö Letterbox crop from OffscreenCanvas
+2. **Preprocessing** ΓÇö Resize 256├ù128, ImageNet normalization (mean/std), RGB ΓåÆ CHW
+3. **Per-crop inference** ΓÇö Sequential batch-1 forward passes (the Axelera OSNet export rejects stacked batches)
+4. **L2 normalization** ΓÇö Unit hypersphere projection
+5. **EMA fusion** ΓÇö ╬▒=0.3 update per track
 
 ### Activation & Fallback
 - Embeddings are extracted per frame (batched) **only when a valid OSNet model is loaded**; the init overlay shows the active mode.
-- If OSNet is unavailable → tracker matching falls back to IoU + center distance + class consistency only.
+- If OSNet is unavailable ΓåÆ tracker matching falls back to IoU + center distance + class consistency only.
 - Placeholder stubs are detected at startup and never used for appearance matching (deterministic stub embeddings would silently skew matching costs).
 
 ---
@@ -193,10 +195,10 @@ NEW → TRACKED → LOST → REMOVED
 ## UI/UX Features
 
 ### Command Center
-- **Glass-morphism UI** — Tailwind + custom Liquid Glass CSS
-- **Responsive** — Desktop sidebar + mobile bottom nav
-- **Command Palette** — `Ctrl/Cmd+K` for quick actions
-- **Real-time telemetry** — FPS, inference, tracking latency
+- **Glass-morphism UI** ΓÇö Tailwind + custom Liquid Glass CSS
+- **Responsive** ΓÇö Desktop sidebar + mobile bottom nav
+- **Command Palette** ΓÇö `Ctrl/Cmd+K` for quick actions
+- **Real-time telemetry** ΓÇö FPS, inference, tracking latency
 
 ### Visualization Modes
 | Mode | Description |
@@ -205,18 +207,18 @@ NEW → TRACKED → LOST → REMOVED
 | **Ghost** | Fading trajectory trails (15 frames, opacity decay) |
 | **Follow** | Locked camera on selected track, dimmed background |
 | **Replay** | Scrub through 5-min history with frame-perfect sync |
-| **Scene Map** | 640×480 top-down density map with live track dots |
+| **Scene Map** | 640├ù480 top-down density map with live track dots |
 
 ### Timeline (Time Machine)
-- **5-minute sliding window** — Automatic frame pruning
-- **Gantt-chart tracks** — Horizontal bars per track ID
-- **Variable playback** — 0.5×, 1×, 2×, 4× speeds
-- **Scrubber** — Click/drag to seek any timestamp
+- **5-minute sliding window** ΓÇö Automatic frame pruning
+- **Gantt-chart tracks** ΓÇö Horizontal bars per track ID
+- **Variable playback** ΓÇö 0.5├ù, 1├ù, 2├ù, 4├ù speeds
+- **Scrubber** ΓÇö Click/drag to seek any timestamp
 
 ### Analytics Panel
-- **Real-time volume** — Objects/frame over time (AreaChart)
-- **Class distribution** — Bar chart of detected categories
-- **Telemetry cards** — FPS, frame time, inference, tracking latency
+- **Real-time volume** ΓÇö Objects/frame over time (AreaChart)
+- **Class distribution** ΓÇö Bar chart of detected categories
+- **Telemetry cards** ΓÇö FPS, frame time, inference, tracking latency
 
 ---
 
@@ -224,12 +226,12 @@ NEW → TRACKED → LOST → REMOVED
 
 | Model | File | Size | Input | Output | Purpose |
 |-------|------|------|-------|--------|---------|
-| **YOLOv8n** | `yolov8n.onnx` | 12.8 MB (included) | 1×3×640×640 | 1×84×8400 | COCO detection |
+| **YOLOv8n** | `yolov8n.onnx` | 12.8 MB (included) | 1├ù3├ù640├ù640 | 1├ù84├ù8400 | COCO detection |
 | **YOLO-World** | `yoloworld.onnx` | optional (418 MB) | images + text_features [1,C,512] | scores [1,N,C] + boxes [1,N,4] | Open-vocab detection |
-| **OSNet x1.0** | `osnet_x1_0.onnx` | optional (8.8 MB) | 1×3×256×128 | 1×512 | ReID embeddings |
-| **CLIP Text** | `clip_text_encoder.onnx` | optional (254 MB) | input_ids [B,77] int64 | text_embeds [B,512] | Concept → text embeddings |
+| **OSNet x1.0** | `osnet_x1_0.onnx` | optional (8.8 MB) | 1├ù3├ù256├ù128 | 1├ù512 | ReID embeddings |
+| **CLIP Text** | `clip_text_encoder.onnx` | optional (254 MB) | input_ids [B,77] int64 | text_embeds [B,512] | Concept ΓåÆ text embeddings |
 
-> Only `yolov8n.onnx` ships with the repo. Run `node scripts/download-models.js` to fetch the three optional models into `public/models/`. Open mode is fully wired: concepts are tokenized in-browser by a real CLIP BPE tokenizer (`public/models/clip-tokenizer/`, included), encoded by the local CLIP text encoder, and fed to YOLO-World as `text_features` — no external embedding service needed. ReID appearance matching activates automatically once OSNet is present.
+> Only `yolov8n.onnx` ships with the repo. Run `node scripts/download-models.js` to fetch the three optional models into `public/models/`. Open mode is fully wired: concepts are tokenized in-browser by a real CLIP BPE tokenizer (`public/models/clip-tokenizer/`, included), encoded by the local CLIP text encoder, and fed to YOLO-World as `text_features` ΓÇö no external embedding service needed. ReID appearance matching activates automatically once OSNet is present.
 
 ### Model Sources
 | Model | Source | License |
@@ -260,7 +262,7 @@ npm install
 # (Optional) Download full models for Open mode + ReID appearance matching
 node scripts/download-models.js
 
-# Development server (localhost — camera works out of the box)
+# Development server (localhost ΓÇö camera works out of the box)
 npm run dev
 
 # Development server over self-signed HTTPS
@@ -279,13 +281,13 @@ npm run preview
 node scripts/download-models.js   # downloads all three into public/models/
 
 public/models/
-├── yolov8n.onnx              # 12.8 MB (already included)
-├── yoloworld.onnx            # ~418 MB
-├── osnet_x1_0.onnx           # ~8.8 MB
-└── clip_text_encoder.onnx    # ~254 MB
+Γö£ΓöÇΓöÇ yolov8n.onnx              # 12.8 MB (already included)
+Γö£ΓöÇΓöÇ yoloworld.onnx            # ~418 MB
+Γö£ΓöÇΓöÇ osnet_x1_0.onnx           # ~8.8 MB
+ΓööΓöÇΓöÇ clip_text_encoder.onnx    # ~254 MB
 ```
 
-> **Without the optional models**: Fast mode works fully out of the box. Open mode and ReID appearance matching stay inactive until their models are downloaded — the app detects this at startup and shows it in the init overlay instead of silently degrading.
+> **Without the optional models**: Fast mode works fully out of the box. Open mode and ReID appearance matching stay inactive until their models are downloaded ΓÇö the app detects this at startup and shows it in the init overlay instead of silently degrading.
 
 ---
 
@@ -319,7 +321,7 @@ interface VisionConfig {
 
 ### Environment Variables
 
-None required — the app is fully client-side. (Older docs mentioned `VITE_HF_TOKEN`/`VITE_MODEL_CDN`; no code reads them.)
+None required ΓÇö the app is fully client-side. (Older docs mentioned `VITE_HF_TOKEN`/`VITE_MODEL_CDN`; no code reads them.)
 
 ---
 
@@ -335,7 +337,7 @@ Times from a real dev-server run on Windows 11 / Chrome (WebGPU EP):
 | OSNet x1_0 (ReID) | 8.8 MB | ~1.9 s |
 | YOLO-World (open vocab) | 418 MB | ~3.7 s |
 
-End-to-end FPS depends on your GPU/browser/WebGPU driver — no fixed FPS numbers are claimed here. The JS-side tracking pipeline is benchmarked below; model inference dominates frame time in practice.
+End-to-end FPS depends on your GPU/browser/WebGPU driver ΓÇö no fixed FPS numbers are claimed here. The JS-side tracking pipeline is benchmarked below; model inference dominates frame time in practice.
 
 ### Tracking Pipeline (pure JS, Node 22, Vitest run)
 
@@ -448,37 +450,37 @@ npm run build
 
 ```
 TrackVision/
-├── public/
-│   ├── models/                 # ONNX models (yolov8n included; others via downloader)
-│   │   ├── yolov8n.onnx
-│   │   ├── yoloworld.onnx      # optional — run download-models.js
-│   │   ├── osnet_x1_0.onnx     # optional — run download-models.js
-│   │   ├── clip_text_encoder.onnx # optional — run download-models.js
-│   │   └── clip-tokenizer/     # CLIP BPE vocab + merges (included, used by open mode)
-│   ├── sw.js                   # Service Worker (registered in production builds)
-│   └── manifest.json           # PWA manifest
-├── scripts/
-│   ├── download-models.js      # Model downloader (Node.js)
-│   ├── verify-models.js        # Build-time model gate
-│   ├── dev-https.js            # HTTPS dev wrapper (TV_SSL=1)
-│   └── clean.js                # Cross-platform dist cleanup
-├── src/
-│   ├── components/             # React components
-│   ├── hooks/                  # Custom React hooks (worker spawning + engine loop)
-│   ├── lib/                    # Core algorithms
-│   │   ├── tracker.ts          # ByteTrack implementation
-│   │   ├── kalman.ts           # Full covariance Kalman
-│   │   ├── matching.ts         # Hungarian + IoU
-│   │   └── utils.ts
-│   ├── workers/                # Web Workers (YOLO, YOLO-World, ReID, tracker)
-│   ├── store.ts                # Zustand store (tracking state)
-│   ├── store/modelInitStore.ts # Boot/init overlay progress
-│   └── styles/                 # Liquid Glass CSS
-├── dist/                       # Production build
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── README.md
+Γö£ΓöÇΓöÇ public/
+Γöé   Γö£ΓöÇΓöÇ models/                 # ONNX models (yolov8n included; others via downloader)
+Γöé   Γöé   Γö£ΓöÇΓöÇ yolov8n.onnx
+Γöé   Γöé   Γö£ΓöÇΓöÇ yoloworld.onnx      # optional ΓÇö run download-models.js
+Γöé   Γöé   Γö£ΓöÇΓöÇ osnet_x1_0.onnx     # optional ΓÇö run download-models.js
+Γöé   Γöé   Γö£ΓöÇΓöÇ clip_text_encoder.onnx # optional ΓÇö run download-models.js
+Γöé   Γöé   ΓööΓöÇΓöÇ clip-tokenizer/     # CLIP BPE vocab + merges (included, used by open mode)
+Γöé   Γö£ΓöÇΓöÇ sw.js                   # Service Worker (registered in production builds)
+Γöé   ΓööΓöÇΓöÇ manifest.json           # PWA manifest
+Γö£ΓöÇΓöÇ scripts/
+Γöé   Γö£ΓöÇΓöÇ download-models.js      # Model downloader (Node.js)
+Γöé   Γö£ΓöÇΓöÇ verify-models.js        # Build-time model gate
+Γöé   Γö£ΓöÇΓöÇ dev-https.js            # HTTPS dev wrapper (TV_SSL=1)
+Γöé   ΓööΓöÇΓöÇ clean.js                # Cross-platform dist cleanup
+Γö£ΓöÇΓöÇ src/
+Γöé   Γö£ΓöÇΓöÇ components/             # React components
+Γöé   Γö£ΓöÇΓöÇ hooks/                  # Custom React hooks (worker spawning + engine loop)
+Γöé   Γö£ΓöÇΓöÇ lib/                    # Core algorithms
+Γöé   Γöé   Γö£ΓöÇΓöÇ tracker.ts          # ByteTrack implementation
+Γöé   Γöé   Γö£ΓöÇΓöÇ kalman.ts           # Full covariance Kalman
+Γöé   Γöé   Γö£ΓöÇΓöÇ matching.ts         # Hungarian + IoU
+Γöé   Γöé   ΓööΓöÇΓöÇ utils.ts
+Γöé   Γö£ΓöÇΓöÇ workers/                # Web Workers (YOLO, YOLO-World, ReID, tracker)
+Γöé   Γö£ΓöÇΓöÇ store.ts                # Zustand store (tracking state)
+Γöé   Γö£ΓöÇΓöÇ store/modelInitStore.ts # Boot/init overlay progress
+Γöé   ΓööΓöÇΓöÇ styles/                 # Liquid Glass CSS
+Γö£ΓöÇΓöÇ dist/                       # Production build
+Γö£ΓöÇΓöÇ package.json
+Γö£ΓöÇΓöÇ tsconfig.json
+Γö£ΓöÇΓöÇ vite.config.ts
+ΓööΓöÇΓöÇ README.md
 ```
 
 ---
@@ -509,7 +511,7 @@ npm run dev
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT License ΓÇö see [LICENSE](LICENSE) for details.
 
 **Models**: See individual model licenses (AGPL-3.0, GPL-3.0, MIT)
 
@@ -517,12 +519,12 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ## Acknowledgments
 
-- **ByteTrack** — [YOLOX/ByteTrack](https://github.com/ifzhang/ByteTrack)
-- **YOLOv8** — [Ultralytics](https://github.com/ultralytics/ultralytics)
-- **YOLO-World** — [AILab-CVC/YOLO-World](https://github.com/AILab-CVC/YOLO-World) (ONNX exports via [wkentaro/yolo-world-onnx](https://github.com/wkentaro/yolo-world-onnx))
-- **OSNet** — [Kaiyang Zhou](https://github.com/kaiyangzhou/deep-person-reid)
-- **CLIP** — [OpenAI](https://github.com/openai/CLIP) (tokenizer assets from [Xenova/transformers.js](https://huggingface.co/Xenova/clip-vit-base-patch32))
-- **ONNX Runtime Web** — [Microsoft](https://github.com/microsoft/onnxruntime)
+- **ByteTrack** ΓÇö [YOLOX/ByteTrack](https://github.com/ifzhang/ByteTrack)
+- **YOLOv8** ΓÇö [Ultralytics](https://github.com/ultralytics/ultralytics)
+- **YOLO-World** ΓÇö [AILab-CVC/YOLO-World](https://github.com/AILab-CVC/YOLO-World) (ONNX exports via [wkentaro/yolo-world-onnx](https://github.com/wkentaro/yolo-world-onnx))
+- **OSNet** ΓÇö [Kaiyang Zhou](https://github.com/kaiyangzhou/deep-person-reid)
+- **CLIP** ΓÇö [OpenAI](https://github.com/openai/CLIP) (tokenizer assets from [Xenova/transformers.js](https://huggingface.co/Xenova/clip-vit-base-patch32))
+- **ONNX Runtime Web** ΓÇö [Microsoft](https://github.com/microsoft/onnxruntime)
 
 ---
 
@@ -537,6 +539,6 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 **Built by [Zuber](https://github.com/zubershk)**
 
-*TrackVision — Precision Object Intelligence*
+*TrackVision ΓÇö Precision Object Intelligence*
 
 </div>
